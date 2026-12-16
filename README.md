@@ -171,10 +171,17 @@ Por isso:
 | Citius     | sim            | sim       |
 | e-leiloes  | **não** (`SALTAR_FONTES=eleiloes`) | sim |
 
-Uma fonte em baixo não cala as outras: cada uma é tentada em separado, as boas
-produzem aviso na mesma, e o processo sai com código 2 no fim para o GitHub
-avisar. A página mostra quando cada fonte foi verificada pela última vez, para
-não confundires "não há nada" com "não foi visto".
+Uma fonte em baixo não cala as outras: cada uma é tentada em separado e as boas
+produzem aviso na mesma. A página mostra quando cada fonte foi verificada pela
+última vez, para não confundires "não há nada" com "não foi visto".
+
+O processo só sai com código 2 — e só então o GitHub manda o email de "Run
+failed" — quando a **mesma fonte falha 3 dias seguidos** (`FALHAS_ATE_AVISAR`
+em `monitor.py`). Estes sites do Estado vão abaixo sozinhos de vez em quando:
+o citius.mj.pt responde 500 durante umas horas e depois volta. Avisar à
+primeira enchia a caixa de correio de avisos que não queriam dizer nada, e com
+o tempo deixava de se olhar para eles. A contagem fica em `seen.json`, por
+fonte, em `falhas_seguidas`, e volta a zero assim que a fonte responde.
 
 Rede de segurança recomendada para o e-leiloes: criar conta no site e configurar
 lá um alerta para Paredes de Coura. É push, é grátis, e não pode ser bloqueado

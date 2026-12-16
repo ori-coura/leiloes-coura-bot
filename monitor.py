@@ -70,6 +70,43 @@ def carregar_env():
 # --- Estado -----------------------------------------------------------------
 
 
+FALHAS_ATE_AVISAR = 3
+
+
+def avaliar_falhas(falhas):
+    """
+    Decide se uma fonte em baixo merece pôr o GitHub Actions a vermelho.
+
+    Estes sites são do Estado e vão abaixo sozinhos de vez em quando — o
+    citius.mj.pt responde 500 durante umas horas e depois volta. Avisar à
+    primeira enchia a caixa de correio de "Run failed" que não queriam dizer
+    nada, e com o tempo deixava de se olhar para eles. Por isso só se avisa
+    quando a mesma fonte falha %d dias seguidos, que já não é soluço: ou o
+    site mudou, ou está mesmo fora.
+
+    Devolve o código de saída: 2 para avisar, 0 para deixar passar.
+    """ % FALHAS_ATE_AVISAR
+    if not falhas:
+        return 0
+    persistentes = [f for f in falhas if f[2] >= FALHAS_ATE_AVISAR]
+    if persistentes:
+        print(
+            "Fonte(s) em baixo há %d dias ou mais: %s"
+            % (
+                FALHAS_ATE_AVISAR,
+                ", ".join("%s (%d)" % (e, n) for e, _, n in persistentes),
+            ),
+            file=sys.stderr,
+        )
+        return 2
+    print(
+        "Fonte(s) em falha, mas ainda pode ser soluço: %s"
+        % ", ".join("%s (%d de %d)" % (e, n, FALHAS_ATE_AVISAR) for e, _, n in falhas),
+        file=sys.stderr,
+    )
+    return 0
+
+
 def ler_estado():
     if not os.path.exists(SEEN_FILE):
         estado = {}
@@ -354,9 +391,12 @@ def main():
                 "[%s] FALHOU: %s: %s" % (modulo.ETIQUETA, type(erro).__name__, erro),
                 file=sys.stderr,
             )
-            falhas.append((modulo.ETIQUETA, erro))
+            registo = estado["fontes"][modulo.NOME]
+            registo["falhas_seguidas"] = registo.get("falhas_seguidas", 0) + 1
+            falhas.append((modulo.ETIQUETA, erro, registo["falhas_seguidas"]))
             continue
         estado["fontes"][modulo.NOME]["verificado_em"] = agora
+        estado["fontes"][modulo.NOME]["falhas_seguidas"] = 0
 
     recolhido = {nome: {i["id"] for i in itens} for nome, itens in colheita.items()}
 
@@ -415,11 +455,7 @@ def main():
         if falhas:
             if not argumentos.dry_run:
                 gravar_estado(estado)
-            print(
-                "Fonte(s) em falha: %s" % ", ".join(e for e, _ in falhas),
-                file=sys.stderr,
-            )
-            return 2
+            return avaliar_falhas(falhas)
         if not argumentos.dry_run:
             # Grava mesmo assim: o commit diário mantém o repositório "ativo" e
             # impede o GitHub de desativar o agendamento por 60 dias sem atividade.
@@ -445,14 +481,7 @@ def main():
         print("Email enviado para %s." % destino)
 
     gravar_estado(estado)
-    if falhas:
-        print(
-            "Terminado com %d fonte(s) em falha: %s"
-            % (len(falhas), ", ".join(e for e, _ in falhas)),
-            file=sys.stderr,
-        )
-        return 2
-    return 0
+    return avaliar_falhas(falhas)
 
 
 if __name__ == "__main__":
