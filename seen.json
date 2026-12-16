@@ -1,7 +1,8 @@
 {
-  "atualizado_em": "2026-12-16T17:49:39+00:00",
+  "atualizado_em": "2026-12-16T19:11:11+00:00",
   "fontes": {
     "citius": {
+      "falhas_seguidas": 1,
       "itens": {
         "citius-7916383": {
           "ativo": false,
@@ -253,6 +254,7 @@
       "verificado_em": "2026-12-16T09:31:22+00:00"
     },
     "financas": {
+      "falhas_seguidas": 0,
       "itens": {
         "eleiloes/LO1533222026": {
           "ativo": false,
@@ -395,15 +397,16 @@
             "url": "https://www.e-leiloes.pt/evento/NP1261432026",
             "valor": "99 760 €"
           },
-          "ultima_vez_ativo": "2026-12-16T17:48:50+00:00",
+          "ultima_vez_ativo": "2026-12-16T19:10:16+00:00",
           "visto_em": "2026-10-24T12:27:45+00:00"
         }
       },
-      "verificado_em": "2026-12-16T17:48:50+00:00"
+      "verificado_em": "2026-12-16T19:10:16+00:00"
     },
     "leilosoc": {
+      "falhas_seguidas": 0,
       "itens": {},
-      "verificado_em": "2026-12-16T17:48:50+00:00"
+      "verificado_em": "2026-12-16T19:10:16+00:00"
     }
   }
 }
