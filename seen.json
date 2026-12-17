@@ -1,8 +1,8 @@
 {
-  "atualizado_em": "2026-12-16T19:11:11+00:00",
+  "atualizado_em": "2026-12-17T09:43:41+00:00",
   "fontes": {
     "citius": {
-      "falhas_seguidas": 1,
+      "falhas_seguidas": 2,
       "itens": {
         "citius-7916383": {
           "ativo": false,
@@ -53,6 +53,7 @@
       "verificado_em": "2026-12-15T03:16:43+00:00"
     },
     "eleiloes": {
+      "falhas_seguidas": 0,
       "itens": {
         "LO1493402026": {
           "ativo": false,
@@ -247,11 +248,11 @@
             "url": "https://www.e-leiloes.pt/evento/NP1261432026",
             "valor": "99 759,58 €"
           },
-          "ultima_vez_ativo": "2026-12-16T09:31:22+00:00",
+          "ultima_vez_ativo": "2026-12-17T09:15:09+00:00",
           "visto_em": "2026-10-02T08:25:07+00:00"
         }
       },
-      "verificado_em": "2026-12-16T09:31:22+00:00"
+      "verificado_em": "2026-12-17T09:15:09+00:00"
     },
     "financas": {
       "falhas_seguidas": 0,
@@ -353,7 +354,7 @@
           "visto_em": "2026-11-16T16:47:55+00:00"
         },
         "eleiloes/NP1261432026": {
-          "ativo": true,
+          "ativo": false,
           "item": {
             "coordenadas": null,
             "data_fim": "17/12/2026 14:30",
@@ -401,12 +402,12 @@
           "visto_em": "2026-10-24T12:27:45+00:00"
         }
       },
-      "verificado_em": "2026-12-16T19:10:16+00:00"
+      "verificado_em": "2026-12-17T09:15:09+00:00"
     },
     "leilosoc": {
       "falhas_seguidas": 0,
       "itens": {},
-      "verificado_em": "2026-12-16T19:10:16+00:00"
+      "verificado_em": "2026-12-17T09:15:09+00:00"
     }
   }
 }
