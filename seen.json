@@ -1,8 +1,8 @@
 {
-  "atualizado_em": "2026-12-18T09:15:29+00:00",
+  "atualizado_em": "2026-12-18T13:42:00+00:00",
   "fontes": {
     "citius": {
-      "falhas_seguidas": 0,
+      "falhas_seguidas": 1,
       "itens": {
         "citius-7916383": {
           "ativo": false,
@@ -402,12 +402,12 @@
           "visto_em": "2026-10-24T12:27:45+00:00"
         }
       },
-      "verificado_em": "2026-12-18T09:15:06+00:00"
+      "verificado_em": "2026-12-18T13:41:09+00:00"
     },
     "leilosoc": {
       "falhas_seguidas": 0,
       "itens": {},
-      "verificado_em": "2026-12-18T09:15:06+00:00"
+      "verificado_em": "2026-12-18T13:41:09+00:00"
     }
   }
 }
