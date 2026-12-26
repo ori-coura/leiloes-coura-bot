@@ -168,8 +168,15 @@ Por isso:
 | ---------- | -------------- | --------- |
 | Finanças   | sim            | sim       |
 | Leilosoc   | sim            | sim       |
-| Citius     | sim            | sim       |
-| e-leiloes  | **não** (`SALTAR_FONTES=eleiloes`) | sim |
+| Citius     | **não**, desde 16/12/2026 | sim |
+| e-leiloes  | **não**        | sim       |
+
+As duas que não correm no GitHub estão em `SALTAR_FONTES=eleiloes,citius`, no
+workflow. O Citius corria bem a partir do GitHub até 15/12/2026; a partir de
+16/12 falhou **as 11 execuções seguintes sem exceção**, ora com 500 ora com
+ConnectTimeout, enquanto do Mac continuava a responder 200 em 0,15 s. Um site
+em baixo não escolhe a quem responde: o que mudou foi o site passar a recusar
+os IPs de datacenter do GitHub, tal como o e-leiloes sempre fez.
 
 Uma fonte em baixo não cala as outras: cada uma é tentada em separado e as boas
 produzem aviso na mesma. A página mostra quando cada fonte foi verificada pela
@@ -182,6 +189,13 @@ o citius.mj.pt responde 500 durante umas horas e depois volta. Avisar à
 primeira enchia a caixa de correio de avisos que não queriam dizer nada, e com
 o tempo deixava de se olhar para eles. A contagem fica em `seen.json`, por
 fonte, em `falhas_seguidas`, e volta a zero assim que a fonte responde.
+
+**Cuidado com esta contagem quando uma fonte só corre num dos lados.** O
+`seen.json` é partilhado entre o GitHub e o Mac, por isso o contador é um só.
+Entre 16 e 26/12 o Citius falhava sempre no GitHub e corria no Mac: o Mac punha
+o contador a zero, o GitHub subia-o a 3, e saía um email dia sim dia não. Isso
+é o que se corrige pondo a fonte no `SALTAR_FONTES` do lado onde não chega —
+assim só um dos lados lhe mexe no contador.
 
 Rede de segurança recomendada para o e-leiloes: criar conta no site e configurar
 lá um alerta para Paredes de Coura. É push, é grátis, e não pode ser bloqueado

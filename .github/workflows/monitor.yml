@@ -37,9 +37,13 @@ jobs:
 
       - name: Verificar novos leilões
         env:
-          # e-leiloes.pt filtra a porta 443 a IPs de datacenter: é inalcançável
-          # daqui. Corre no Mac, onde o IP é português.
-          SALTAR_FONTES: eleiloes
+          # Duas fontes recusam ligações dos IPs de datacenter do GitHub e só
+          # correm no Mac, onde o IP é português:
+          #   eleiloes — desde sempre (diagnosticado em 26/07/2026).
+          #   citius   — desde 16/12/2026. Até 15/12 corria bem daqui; a partir
+          #              daí falhou as 11 execuções seguidas, sempre com 500 ou
+          #              ConnectTimeout, enquanto do Mac responde 200 em 0,15 s.
+          SALTAR_FONTES: eleiloes,citius
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
           EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
