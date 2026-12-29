@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T17:32:24+00:00",
+  "atualizado_em": "2026-12-29T15:39:01+00:00",
   "fontes": {
     "citius": {
       "falhas_seguidas": 1,
@@ -402,12 +402,12 @@
           "visto_em": "2026-10-24T12:27:45+00:00"
         }
       },
-      "verificado_em": "2026-12-28T17:32:16+00:00"
+      "verificado_em": "2026-12-29T15:38:56+00:00"
     },
     "leilosoc": {
       "falhas_seguidas": 0,
       "itens": {},
-      "verificado_em": "2026-12-28T17:32:16+00:00"
+      "verificado_em": "2026-12-29T15:38:56+00:00"
     }
   }
 }
