@@ -1,8 +1,8 @@
 {
-  "atualizado_em": "2026-12-29T20:17:18+00:00",
+  "atualizado_em": "2026-12-30T12:55:12+00:00",
   "fontes": {
     "citius": {
-      "falhas_seguidas": 2,
+      "falhas_seguidas": 3,
       "itens": {
         "citius-7916383": {
           "ativo": false,
@@ -252,10 +252,10 @@
           "visto_em": "2026-10-02T08:25:07+00:00"
         }
       },
-      "verificado_em": "2026-12-29T20:15:32+00:00"
+      "verificado_em": "2026-12-30T09:17:18+00:00"
     },
     "financas": {
-      "falhas_seguidas": 1,
+      "falhas_seguidas": 2,
       "itens": {
         "eleiloes/LO1533222026": {
           "ativo": false,
@@ -407,7 +407,7 @@
     "leilosoc": {
       "falhas_seguidas": 0,
       "itens": {},
-      "verificado_em": "2026-12-29T20:15:32+00:00"
+      "verificado_em": "2026-12-30T09:17:18+00:00"
     }
   }
 }
